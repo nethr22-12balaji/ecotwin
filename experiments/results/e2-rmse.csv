@@ -1,0 +1,4 @@
+horizon_min,twin_rmse_mean,twin_rmse_sd,persistence_rmse_mean,persistence_rmse_sd
+5,0.0882,0.0045,0.1119,0.0054
+10,0.1082,0.0072,0.1633,0.0119
+15,0.1327,0.0101,0.2209,0.0171

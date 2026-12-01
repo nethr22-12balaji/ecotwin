@@ -1,0 +1,16 @@
+seed,policy,light_wh,underlit_min_per_day
+1,photocell,5.0740,0.0
+1,timer,1.7993,91.0
+1,smart,3.7243,0.7
+2,photocell,5.2581,0.0
+2,timer,1.8000,99.3
+2,smart,4.0290,0.7
+3,photocell,5.1262,0.0
+3,timer,1.8002,102.3
+3,smart,3.7105,1.7
+4,photocell,5.1461,0.0
+4,timer,1.8000,55.0
+4,smart,3.3501,0.3
+5,photocell,5.2145,0.0
+5,timer,1.7991,88.7
+5,smart,3.9015,0.7

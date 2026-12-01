@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="Arial, Helvetica, sans-serif">
+<rect width="760" height="340" fill="#ffffff"/>
+<text x="16" y="22" font-size="15" font-weight="700" fill="#191919">Lighting energy over 3 days (mean ± SD)</text>
+<text transform="translate(14 170) rotate(-90)" font-size="12" text-anchor="middle" fill="#666666">Wh</text>
+<line x1="56" x2="740" y1="300" y2="300" stroke="#c2c2c2"/>
+<text x="50" y="304" font-size="11" text-anchor="end" fill="#666666">0</text>
+<line x1="56" x2="740" y1="218.00000000000003" y2="218.00000000000003" stroke="#e7e7e7"/>
+<text x="50" y="222.00000000000003" font-size="11" text-anchor="end" fill="#666666">2</text>
+<line x1="56" x2="740" y1="136" y2="136" stroke="#e7e7e7"/>
+<text x="50" y="140" font-size="11" text-anchor="end" fill="#666666">4</text>
+<line x1="56" x2="740" y1="54" y2="54" stroke="#e7e7e7"/>
+<text x="50" y="58" font-size="11" text-anchor="end" fill="#666666">6</text>
+<path d="M146,300V92.28556666629734Q146,88.28556666629734 150,88.28556666629734H188Q192,88.28556666629734 192,92.28556666629734V300Z" fill="#257de0"/>
+<line x1="169" x2="169" y1="85.29682773982074" y2="91.27430559277397" stroke="#191919" stroke-width="1"/>
+<line x1="165" x2="173" y1="85.29682773982074" y2="85.29682773982074" stroke="#191919"/>
+<text x="169" y="80.29682773982074" font-size="11" text-anchor="middle" fill="#191919">5.16</text>
+<text x="170" y="318" font-size="12" text-anchor="middle" fill="#666666">Photocell</text>
+<path d="M374,300V230.210933333314Q374,226.210933333314 378,226.210933333314H416Q420,226.210933333314 420,230.210933333314V300Z" fill="#257de0"/>
+<line x1="397" x2="397" y1="226.1910343662835" y2="226.23083230034445" stroke="#191919" stroke-width="1"/>
+<line x1="393" x2="401" y1="226.1910343662835" y2="226.1910343662835" stroke="#191919"/>
+<text x="397" y="221.1910343662835" font-size="11" text-anchor="middle" fill="#191919">1.80</text>
+<text x="398" y="318" font-size="12" text-anchor="middle" fill="#666666">Timer 18–23 h</text>
+<path d="M602,300V150.53423933313218Q602,146.53423933313218 606,146.53423933313218H644Q648,146.53423933313218 648,150.53423933313218V300Z" fill="#257de0"/>
+<line x1="625" x2="625" y1="136.02636201495704" y2="157.0421166513073" stroke="#191919" stroke-width="1"/>
+<line x1="621" x2="629" y1="136.02636201495704" y2="136.02636201495704" stroke="#191919"/>
+<text x="625" y="131.02636201495704" font-size="11" text-anchor="middle" fill="#191919">3.74</text>
+<text x="626" y="318" font-size="12" text-anchor="middle" fill="#666666">Smart (EcoTwin)</text>
+</svg>

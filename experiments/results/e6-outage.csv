@@ -1,0 +1,11 @@
+mode,outage_min,msgs_produced,recovered_fraction
+delta,1,74.0,1.0000
+delta,5,166.0,1.0000
+delta,15,398.3,1.0000
+delta,30,765.7,0.8590
+delta,60,1453.7,0.4519
+fixed,1,180.0,1.0000
+fixed,5,420.0,1.0000
+fixed,15,1020.0,0.7069
+fixed,30,1920.0,0.3755
+fixed,60,3720.0,0.1938

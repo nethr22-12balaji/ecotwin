@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Arial, Helvetica, sans-serif">
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#191919">EcoTwin node: hardware and power</text>
+  <!-- power chain -->
+  <g font-size="12">
+    <rect x="20" y="60" width="120" height="56" rx="8" fill="#fbefdc" stroke="#a15c00"/>
+    <text x="80" y="84" text-anchor="middle" font-weight="700" fill="#191919">2 × 18650</text>
+    <text x="80" y="102" text-anchor="middle" fill="#333">7.4 V, 19.2 Wh</text>
+    <rect x="170" y="60" width="100" height="56" rx="8" fill="#fff" stroke="#4a5551"/>
+    <text x="220" y="84" text-anchor="middle" font-weight="700" fill="#191919">2S BMS</text>
+    <text x="220" y="102" text-anchor="middle" fill="#333">protection</text>
+    <rect x="300" y="60" width="120" height="56" rx="8" fill="#fff" stroke="#4a5551"/>
+    <text x="360" y="84" text-anchor="middle" font-weight="700" fill="#191919">Buck → 5.0 V</text>
+    <text x="360" y="102" text-anchor="middle" fill="#333">3 A</text>
+    <rect x="450" y="60" width="110" height="56" rx="8" fill="#fff" stroke="#4a5551"/>
+    <text x="505" y="84" text-anchor="middle" font-weight="700" fill="#191919">INA219</text>
+    <text x="505" y="102" text-anchor="middle" fill="#333">rail power</text>
+    <path d="M140 88H168M270 88H298M420 88H448" stroke="#a15c00" stroke-width="2" fill="none"/>
+    <path d="M560 88H930" stroke="#a15c00" stroke-width="3" fill="none"/>
+    <text x="745" y="80" text-anchor="middle" fill="#a15c00" font-weight="700">5 V rail (≈1.4 W avg, 5.3 W peak)</text>
+  </g>
+  <!-- ESP32 -->
+  <rect x="360" y="170" width="240" height="250" rx="10" fill="#e1f0ea" stroke="#0d6b57" stroke-width="2"/>
+  <text x="480" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#0d6b57">ESP32</text>
+  <g font-size="11" fill="#333" font-family="Consolas, monospace">
+    <text x="372" y="224">GPIO4  DHT22</text><text x="372" y="242">GPIO27 PIR</text><text x="372" y="260">GPIO34 LDR (ADC1)</text>
+    <text x="372" y="278">GPIO35 MQ-2 (ADC1)</text><text x="372" y="296">GPIO5/18 HC-SR04</text><text x="372" y="314">GPIO21/22 I2C</text>
+    <text x="490" y="332" text-anchor="middle">─────────────</text>
+    <text x="372" y="352">GPIO25 fan PWM</text><text x="372" y="370">GPIO26 pump relay</text><text x="372" y="388">GPIO13/14 LED PWM</text><text x="372" y="406">GPIO23 buzzer</text>
+  </g>
+  <line x1="480" y1="116" x2="480" y2="168" stroke="#a15c00" stroke-width="2"/><text x="488" y="146" font-size="11" fill="#a15c00">VIN</text>
+  <!-- sensors left -->
+  <g font-size="12">
+    <rect x="30" y="180" width="270" height="200" rx="8" fill="#f6f8f7" stroke="#c2c2c2"/>
+    <text x="44" y="202" font-weight="700" fill="#191919">Sensors</text>
+    <text x="44" y="226" fill="#333">DHT22 · 3.3 V</text>
+    <text x="44" y="248" fill="#333">PIR HC-SR501 · 5 V, 3.3 V output</text>
+    <text x="44" y="270" fill="#333">LDR + 10 kΩ divider · 3.3 V</text>
+    <text x="44" y="292" fill="#333">MQ-2 · 5 V heater, AO via 10k/20k</text>
+    <text x="44" y="314" fill="#333">HC-SR04 · 5 V, ECHO via 1k/2k</text>
+    <text x="44" y="336" fill="#333">OLED SH1106 + INA219 · I2C</text>
+    <text x="44" y="358" fill="#666" font-size="11">powered from the 5 V rail or ESP32 3.3 V;</text>
+    <text x="44" y="372" fill="#666" font-size="11">dividers keep every input ≤ 3.3 V</text>
+    <line x1="300" y1="280" x2="358" y2="280" stroke="#4a5551" stroke-width="1.5"/>
+  </g>
+  <!-- actuators right -->
+  <g font-size="12">
+    <rect x="660" y="180" width="270" height="200" rx="8" fill="#f6f8f7" stroke="#c2c2c2"/>
+    <text x="674" y="202" font-weight="700" fill="#191919">Actuators</text>
+    <text x="674" y="226" fill="#333">Fan: L9110S or IRLZ44N + 1N4007</text>
+    <text x="674" y="248" fill="#333">Pump: relay (active-LOW) + 1N4007</text>
+    <text x="674" y="270" fill="#333">2 × LED + 220 Ω</text>
+    <text x="674" y="292" fill="#333">Active buzzer</text>
+    <text x="674" y="322" fill="#666" font-size="11">fan power ∝ duty³ (affinity law)</text>
+    <text x="674" y="340" fill="#666" font-size="11">fan stalls below ~15% duty</text>
+    <line x1="602" y1="280" x2="658" y2="280" stroke="#4a5551" stroke-width="1.5"/>
+    <line x1="795" y1="90" x2="795" y2="178" stroke="#a15c00" stroke-width="2"/>
+  </g>
+  <text x="480" y="456" text-anchor="middle" font-size="12" fill="#666">All grounds common. No mains voltage anywhere. Battery life ≈ 11–12 h at 1.4 W average.</text>
+  <text x="480" y="478" text-anchor="middle" font-size="12" fill="#666">MQ-2 heater ≈ 54% of average power: the largest single load.</text>
+</svg>

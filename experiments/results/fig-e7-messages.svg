@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="Arial, Helvetica, sans-serif">
+<rect width="760" height="340" fill="#ffffff"/>
+<text x="16" y="22" font-size="15" font-weight="700" fill="#191919">MQTT messages per hour (mean ± SD)</text>
+<line x1="56" x2="740" y1="300" y2="300" stroke="#c2c2c2"/>
+<text x="50" y="304" font-size="11" text-anchor="end" fill="#666666">0</text>
+<line x1="56" x2="740" y1="238.5" y2="238.5" stroke="#e7e7e7"/>
+<text x="50" y="242.5" font-size="11" text-anchor="end" fill="#666666">1000</text>
+<line x1="56" x2="740" y1="177" y2="177" stroke="#e7e7e7"/>
+<text x="50" y="181" font-size="11" text-anchor="end" fill="#666666">2000</text>
+<line x1="56" x2="740" y1="115.5" y2="115.5" stroke="#e7e7e7"/>
+<text x="50" y="119.5" font-size="11" text-anchor="end" fill="#666666">3000</text>
+<line x1="56" x2="740" y1="54" y2="54" stroke="#e7e7e7"/>
+<text x="50" y="58" font-size="11" text-anchor="end" fill="#666666">4000</text>
+<path d="M203,300V82.6Q203,78.6 207,78.6H245Q249,78.6 249,82.6V300Z" fill="#257de0"/>
+<text x="226" y="73.6" font-size="11" text-anchor="middle" fill="#191919">3600</text>
+<text x="227" y="318" font-size="12" text-anchor="middle" fill="#666666">Fixed 1 Hz</text>
+<path d="M545,300V222.765675Q545,218.765675 549,218.765675H587Q591,218.765675 591,222.765675V300Z" fill="#257de0"/>
+<line x1="568" x2="568" y1="217.88061888264957" y2="219.6507311173504" stroke="#191919" stroke-width="1"/>
+<line x1="564" x2="572" y1="217.88061888264957" y2="217.88061888264957" stroke="#191919"/>
+<text x="568" y="212.88061888264957" font-size="11" text-anchor="middle" fill="#191919">1321</text>
+<text x="569" y="318" font-size="12" text-anchor="middle" fill="#666666">Send-on-delta (EcoTwin)</text>
+</svg>

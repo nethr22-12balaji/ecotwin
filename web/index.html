@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoTwin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v13H4z' fill='%230d6b57'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v13H4z"/><circle cx="16" cy="19" r="4"/></svg>
+    <div>
+      <h1>EcoTwin</h1>
+      <p id="mode">Connecting…</p>
+    </div>
+  </div>
+  <div class="topstats">
+    <span id="node-pill" class="pill">node: unknown</span>
+    <span id="clock" class="clock mono">--:--</span>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main class="layout">
+  <section class="card house-card" aria-labelledby="house-h">
+    <div class="card-head">
+      <h2 id="house-h">Live twin</h2>
+      <span class="hint" id="occ-label">occupancy: --</span>
+    </div>
+    <div id="house"></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="card controls-card" aria-labelledby="ctl-h">
+    <div class="card-head"><h2 id="ctl-h">Automation</h2></div>
+    <div class="policy-grid">
+      <label for="pol-fan">Fan</label>
+      <select id="pol-fan"><option value="predictive">Predictive (EcoTwin)</option><option value="thermostat">Thermostat (baseline)</option><option value="manual">Manual</option><option value="off">Off</option></select>
+      <label for="pol-tmax">Comfort limit</label>
+      <div class="range-row"><input id="pol-tmax" type="range" min="24" max="34" step="0.5"><output id="pol-tmax-out" class="mono">29.0 °C</output></div>
+      <label for="pol-light">Lights</label>
+      <select id="pol-light"><option value="smart">Smart: occupancy + daylight</option><option value="photocell">Photocell (baseline)</option><option value="timer">Timer 18–23 h (baseline)</option><option value="manual">Manual</option><option value="off">Off</option></select>
+      <label for="pol-tank">Water pump</label>
+      <select id="pol-tank"><option value="auto">Auto (20% → 90%)</option><option value="manual">Manual</option></select>
+    </div>
+
+    <h3>Manual control</h3>
+    <p class="hint">Moving a control switches that device to manual.</p>
+    <div class="manual-grid" id="manual"></div>
+
+    <div id="sim-panel" hidden>
+      <h3>Test scenarios <span class="tag">simulator</span></h3>
+      <p class="hint">Inject a fault for 10 simulated minutes and watch the twin react.</p>
+      <div class="fault-grid" id="faults"></div>
+    </div>
+  </section>
+
+  <section class="card chart-card wide" aria-labelledby="temp-h">
+    <div class="card-head">
+      <h2 id="temp-h">Room temperature</h2>
+      <div class="seg" role="group" aria-label="Time range" id="range">
+        <button data-min="180">3 h</button><button data-min="360" aria-pressed="true">6 h</button><button data-min="1440">24 h</button>
+      </div>
+    </div>
+    <p class="sub" id="temp-sub">Measured, twin estimate, outdoor and the 15-minute forecast.</p>
+    <div id="chart-temp" class="chart"></div>
+    <div id="chart-fan" class="chart small"></div>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="tank-h">
+    <div class="card-head"><h2 id="tank-h">Water tank</h2></div>
+    <p class="sub" id="tank-sub">--</p>
+    <div id="chart-tank" class="chart"></div>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="energy-h">
+    <div class="card-head"><h2 id="energy-h">Energy ledger</h2></div>
+    <p class="sub" id="energy-sub">--</p>
+    <div id="chart-energy" class="chart"></div>
+  </section>
+
+  <section class="card wide" aria-labelledby="whatif-h">
+    <div class="card-head"><h2 id="whatif-h">What-if sandbox</h2></div>
+    <p class="sub">Replay recorded data through the twin under different rules, before changing the real house.</p>
+    <form id="whatif-form" class="whatif-form">
+      <label for="wi-min">Replay the last</label>
+      <select id="wi-min"><option value="360">6 hours</option><option value="1440" selected>24 hours</option><option value="2880">48 hours</option></select>
+      <label for="wi-tmax">Comfort limit</label>
+      <select id="wi-tmax"><option>28</option><option selected>29</option><option>30</option></select>
+      <button type="submit" class="primary">Compare policies</button>
+    </form>
+    <div id="whatif-out" class="whatif-out"><p class="hint">Results appear here.</p></div>
+  </section>
+
+  <section class="card" aria-labelledby="alerts-h">
+    <div class="card-head"><h2 id="alerts-h">Alerts</h2></div>
+    <ol id="alerts" class="alerts"><li class="hint">No alerts yet.</li></ol>
+  </section>
+
+  <section class="card" aria-labelledby="model-h">
+    <div class="card-head"><h2 id="model-h">Twin health</h2></div>
+    <dl class="kv" id="model"></dl>
+    <p class="hint">Data export (CSV): <a href="/api/export/twin.csv">twin</a> · <a href="/api/export/telemetry.csv">telemetry</a> · <a href="/api/export/events.csv">events</a> · <a href="/api/export/commands.csv">commands</a></p>
+  </section>
+</main>
+
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

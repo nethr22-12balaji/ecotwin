@@ -1,0 +1,27 @@
+{
+  "name": "ecotwin",
+  "version": "0.1.0",
+  "description": "EcoTwin: a low-cost, edge-resilient digital twin for energy-aware smart homes",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node backend/server.js --embedded-broker --sim --speed 60",
+    "hw": "node backend/server.js --embedded-broker --weather openmeteo",
+    "broker": "node broker/broker.js",
+    "sim": "node simulator/virtual-esp32.js",
+    "monitor": "node tools/monitor.js",
+    "cmd": "node tools/cmd.js",
+    "inject": "node tools/inject.js",
+    "test": "node --test",
+    "experiments": "node experiments/run-all.js",
+    "e1": "node experiments/e1-latency.js"
+  },
+  "dependencies": {
+    "aedes": "^1.2.0",
+    "mqtt": "^5.17.0",
+    "ws": "^8.23.1"
+  }
+}

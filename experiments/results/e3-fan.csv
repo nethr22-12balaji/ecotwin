@@ -1,0 +1,11 @@
+seed,policy,fan_wh,discomfort_degC_h,fan_on_h,switches_per_day
+1,thermostat,27.1383,18.452,18.08,10.0
+1,predictive,5.6749,19.900,17.45,39.7
+2,thermostat,23.6546,15.776,15.77,8.7
+2,predictive,4.9694,17.466,15.22,34.3
+3,thermostat,20.8954,16.078,13.93,6.7
+3,predictive,4.7272,17.617,13.62,25.0
+4,thermostat,17.7062,8.827,11.80,8.0
+4,predictive,3.5505,10.539,11.83,21.3
+5,thermostat,20.4021,11.216,13.60,6.0
+5,predictive,3.6140,12.996,12.85,25.0
