@@ -20,6 +20,33 @@ const FIT_EVERY_MIN = 30;
 const FIT_WINDOW = 48 * 60;
 const OCCUPIED_HOLD_MIN = 15;
 
+const pctOf = (v) => `${Math.round(v * 100)}%`;
+
+// Plain-language reasons shown on the dashboard's autopilot panel.
+function lightReason(policy, want, occupied, lux, cur) {
+  if (policy === 'timer') return want ? 'Evening timer: lights on' : 'Evening timer: lights off';
+  if (policy === 'photocell') return want ? 'Dark outside: lights on' : 'Daylight: lights off';
+  if (!occupied) return 'No motion for 5 min: lights off';
+  if (!want) return `Enough daylight (${pctOf(Math.max(0, lux - 0.12 * cur))}): lights off`;
+  return `Motion, daylight ${pctOf(Math.max(0, lux - 0.12 * cur))}: dimmed to ${pctOf(want)}`;
+}
+
+function fanReason(p, u, occ, tNow, prediction, plan) {
+  if (p.fan === 'off') return 'Fan policy is off';
+  if (p.fan === 'thermostat') return `Thermostat: room at ${tNow.toFixed(1)} °C`;
+  if (!occ) return 'Room is empty: fan off';
+  const peakNoFan = prediction?.noFan ? Math.max(...prediction.noFan) : null;
+  if (u === 0) {
+    return peakNoFan != null && peakNoFan > p.tMax
+      ? `Forecast ${peakNoFan.toFixed(1)} °C, but the fan would barely help`
+      : `Forecast stays under ${p.tMax} °C: fan off`;
+  }
+  const peak = plan?.plan ? Math.max(...plan.plan) : null;
+  return peakNoFan != null && peak != null
+    ? `Forecast ${peakNoFan.toFixed(1)} °C without fan: ${pctOf(u)} holds ${peak.toFixed(1)} °C`
+    : `Fan set to ${pctOf(u)}`;
+}
+
 export class TwinEngine extends EventEmitter {
   constructor({ store = null, sendCommand = () => {}, policies = {}, now = Date.now, control = true } = {}) {
     super();
@@ -45,7 +72,10 @@ export class TwinEngine extends EventEmitter {
     this.prediction = null;
     this.lastMotionTs = null;
     this.gasAlarm = false;
-    this.node = { status: 'unknown', statusRx: null, lastRx: null };
+    this.node = { status: 'unknown', statusRx: null, lastRx: null, onlineSince: null };
+    this.seen = {};          // field -> ts of the last non-null reading (sensor health)
+    this.decisions = [];     // the twin's recent commands, with the reason for each
+    this.savings = null;     // estimated savings vs baseline rules (set by the server)
     this.counts = { telemetry: 0, replayed: 0, invalid: 0, lost: 0, events: 0 };
     this.maxSeq = -1;
     this.pending = new Map();
@@ -83,6 +113,7 @@ export class TwinEngine extends EventEmitter {
     }
 
     this.latest = msg;
+    for (const f of ['t', 'rh', 'lux', 'gas', 'lvl', 'pir', 'p_mw']) if (msg[f] != null) this.seen[f] = msg.ts;
     if (msg.pir) this.lastMotionTs = msg.ts;
 
     const { level, event } = this.levelFilter.update(msg.lvl);
@@ -124,12 +155,14 @@ export class TwinEngine extends EventEmitter {
 
   setStatus(status, rxMs = this.now()) {
     const changed = status !== this.node.status;
+    const wasOffline = this.node.status === 'offline';
     this.node.status = status;
     this.node.statusRx = rxMs;
+    if (changed) this.node.onlineSince = status === 'online' ? rxMs : null;
     if (changed && this.node.statusRx) {
       const ts = this.latest?.ts ?? rxMs;
       if (status === 'offline') this.alert(ts, 'warn', { type: 'node_offline' }, 'Node went offline. It keeps running local safety rules and buffers readings');
-      if (status === 'online' && this.counts.telemetry) this.alert(ts, 'info', { type: 'node_online' }, 'Node back online');
+      if (status === 'online' && wasOffline) this.alert(ts, 'info', { type: 'node_online' }, 'Node back online');
     }
     this.emit('status', status);
   }
@@ -150,7 +183,7 @@ export class TwinEngine extends EventEmitter {
   manual(dev, val) {
     const group = dev === 'fan' ? 'fan' : dev.startsWith('light') ? 'light' : dev === 'pump' ? 'tank' : null;
     if (group && this.policies[group] !== 'manual') this.setPolicies({ [group]: 'manual' });
-    return this.command(dev, val, 'user', true);
+    return this.command(dev, val, 'user', true, 'Set from the dashboard');
   }
 
   // ---------- helpers ----------
@@ -173,7 +206,7 @@ export class TwinEngine extends EventEmitter {
     return this.outdoor.t ?? this.tBest();
   }
 
-  command(dev, val, source, force = false) {
+  command(dev, val, source, force = false, reason = '') {
     const nowWall = this.now();
     const last = this.lastCommanded[dev];
     if (!force) {
@@ -185,7 +218,9 @@ export class TwinEngine extends EventEmitter {
     this.lastCommanded[dev] = { val, at: nowWall };
     this.store?.insertCommand(cmd, source, this.latest?.ts ?? null);
     this.sendCommand(cmd);
-    this.emit('command', { ...cmd, source });
+    this.decisions.unshift({ ts: this.latest?.ts ?? nowWall, dev, val, source, reason });
+    if (this.decisions.length > 30) this.decisions.pop();
+    this.emit('command', { ...cmd, source, reason });
     return cmd;
   }
 
@@ -212,14 +247,17 @@ export class TwinEngine extends EventEmitter {
         if (p.light === 'photocell') want = lightPhotocell({ lux: msg.lux, currentLevel: cur });
         if (p.light === 'timer') want = lightTimer({ hour });
         if (p.light === 'smart') want = lightSmart({ lux: msg.lux, currentLevel: cur, occupied, target: p.lightTarget });
-        if (want !== cur) this.command(dev, want, 'auto');
+        if (want !== cur) this.command(dev, want, 'auto', false, lightReason(p.light, want, occupied, msg.lux, cur));
       }
     }
 
     if (p.tank === 'auto') {
       const s = this.tank.summary();
       const want = tankAuto({ pct: s.pct, pumpOn: msg.act.pump === 1, low: p.tankLowPct, high: p.tankHighPct, dryRun: s.dryRun });
-      if (want !== msg.act.pump) this.command('pump', want, 'auto');
+      if (want !== msg.act.pump) {
+        const why = s.dryRun ? 'Dry run detected: pump stopped' : want ? `Tank at ${Math.round(s.pct ?? 0)}%: refilling` : `Tank at ${Math.round(s.pct ?? 0)}%: full`;
+        this.command('pump', want, 'auto', false, why);
+      }
     }
   }
 
@@ -297,7 +335,7 @@ export class TwinEngine extends EventEmitter {
       const dwellOk = p.fan !== 'predictive' || this.lastFanChange == null || occ === 0
         || ts - this.lastFanChange >= MPC.dwellMin * MIN_MS;
       if (p.fan !== 'manual' && planU !== u && dwellOk) {
-        this.command('fan', planU, 'auto');
+        this.command('fan', planU, 'auto', false, fanReason(p, planU, occ, tNow, this.prediction, fanPlan));
         this.lastFanChange = ts;
       }
     }
@@ -339,7 +377,11 @@ export class TwinEngine extends EventEmitter {
     const s = this.tank.summary();
     return {
       ts: L?.ts ?? null,
-      node: { ...this.node, seq: this.maxSeq, gasAlarm: this.gasAlarm },
+      node: { ...this.node, seq: this.maxSeq, gasAlarm: this.gasAlarm, rssi: L?.rssi ?? null },
+      seen: this.seen,
+      decisions: this.decisions.slice(0, 12),
+      learning: { minutes: this.fitBuf.length, needed: 120, fitted: this.model.fitted, fanMinutes: this.model.fanSamples ?? 0 },
+      savings: this.savings,
       sensors: L ? {
         t: { value: L.t, best: this.tBest(), est: this.tEst, health: this.tempHealthy() ? 'ok' : this.tempFaults.type, virtual: !this.tempHealthy() },
         rh: { value: L.rh },

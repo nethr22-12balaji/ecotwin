@@ -70,6 +70,7 @@ bool gasAlarm = false;
 struct Reading {
   float t, rh, lux, lvl;   // NAN = null
   int gas, pir, pmw;
+  int rssi;                // WiFi signal in dBm, 0 when not connected
 };
 Reading reading, lastPub;
 bool havePub = false;
@@ -185,6 +186,7 @@ void sample() {
   reading.gas = analogAvg(PIN_GAS);
   reading.lvl = readLevelCm();
   reading.pir = (ms - bootMs > PIR_WARMUP_MS) ? digitalRead(PIN_PIR) : 0;
+  reading.rssi = WiFi.status() == WL_CONNECTED ? WiFi.RSSI() : 0;
 #if USE_INA219
   reading.pmw = (int)ina219.getPower_mW();
 #else
@@ -209,6 +211,7 @@ String telemetryJson(int64_t ts, uint32_t s, const Reading &r, const Act &a, con
   putNum(doc, "lvl", r.lvl, 1);
   doc["pir"] = r.pir;
   doc["p_mw"] = r.pmw;
+  if (r.rssi < 0) doc["rssi"] = r.rssi;
   JsonObject o = doc["act"].to<JsonObject>();
   o["fan"] = serialized(String(a.fan, 2));
   o["pump"] = a.pump;

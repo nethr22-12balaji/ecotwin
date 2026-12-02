@@ -196,7 +196,9 @@ export class House {
       rng.normal(0, 20),
     );
 
-    return { ...this.lastDht, lux, gas, lvl, pir: this.pirHoldS > 0 ? 1 : 0, p_mw: Math.max(0, p_mw) };
+    // WiFi signal strength, a slow deterministic wobble (no random draw, so seeded runs are unchanged).
+    const rssi = Math.round(-58 + 4 * Math.sin(this.timeMs / 600_000));
+    return { ...this.lastDht, lux, gas, lvl, pir: this.pirHoldS > 0 ? 1 : 0, p_mw: Math.max(0, p_mw), rssi };
   }
 
   // Ground truth for scoring experiments. Never visible to the twin in a real deployment.

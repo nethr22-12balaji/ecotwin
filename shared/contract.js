@@ -86,6 +86,9 @@ export function validateTelemetry(msg) {
     if (v < rule.min || v > rule.max) errors.push(`${key}=${v} outside ${rule.min}..${rule.max}`);
     if (rule.integer && !Number.isInteger(v)) errors.push(`${key} must be an integer`);
   }
+  if (msg.rssi !== undefined && msg.rssi !== null && !(Number.isInteger(msg.rssi) && msg.rssi >= -120 && msg.rssi <= 0)) {
+    errors.push('rssi must be an integer dBm between -120 and 0');
+  }
   if (!msg.act || typeof msg.act !== 'object') {
     errors.push('act must be an object of actuator states');
   } else {

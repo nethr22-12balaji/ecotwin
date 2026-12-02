@@ -20,7 +20,7 @@ import { WebSocketServer } from 'ws';
 import { Aedes } from 'aedes';
 import { topics, DEFAULT_NODE, validateCommand, TIME_TOPIC } from '../shared/contract.js';
 import { TwinEngine } from './twin/engine.js';
-import { whatIf } from './twin/whatif.js';
+import { whatIf, runScenario } from './twin/whatif.js';
 import { Store, TABLES } from './db.js';
 import { startOpenMeteo } from './weather.js';
 
@@ -130,6 +130,7 @@ if (args.sim) {
     const snapPath = join(dirname(args.db), 'sim-resume.json');
     writeFileSync(snapPath, JSON.stringify(loop.detach()));
     engine.latencies = []; // warm-up latencies are in simulated time; only report real ones
+    engine.node = { ...engine.node, status: 'unknown', onlineSince: null, lastRx: null }; // the live node reports its own status
     simArgs.push('--resume', snapPath);
     console.log(`warm-up: simulated ${warmH} h in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   }
@@ -258,7 +259,23 @@ wss.on('connection', (ws) => {
 engine.on('telemetry', pushState);
 engine.on('status', pushState);
 engine.on('policies', pushState);
-engine.on('minute', (row) => { broadcast('minute', row); pushState(); });
+// Every 30 simulated minutes, estimate what the last 24 h would have cost under basic rules
+// (thermostat fan + photocell lights) and publish the saving for the dashboard's energy card.
+function updateSavings(ts) {
+  const rows = store.twinRange(ts - 24 * 3_600_000, ts).filter((r) => !r.replay);
+  if (rows.length < 120) return;
+  const actual = runScenario({ rows, model: engine.model, scenario: { name: 'actual' } });
+  const base = runScenario({ rows, model: engine.model, scenario: { name: 'baseline', fan: { policy: 'thermostat', tMax: engine.policies.tMax }, light: { policy: 'photocell' } } });
+  engine.savings = {
+    pct: base.totalWh > 0 ? Math.round((1 - actual.totalWh / base.totalWh) * 100) : 0,
+    actualWh: actual.totalWh, baselineWh: base.totalWh, hours: Math.round(rows.length / 60), ts,
+  };
+}
+engine.on('minute', (row) => {
+  if (Math.floor(row.ts / 60_000) % 30 === 0 || !engine.savings) updateSavings(row.ts);
+  broadcast('minute', row);
+  pushState();
+});
 engine.on('alert', (a) => broadcast('alert', a));
 engine.on('ack', (a) => broadcast('ack', a));
 

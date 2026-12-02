@@ -41,6 +41,7 @@ Node id is `node1`. All timestamps (`ts`) are **epoch milliseconds**. The ESP32 
 | `p_mw` | mW | INA219 | Total 5 V rail power. Estimate from duty × rated power if no INA219 |
 | `act` | 0..1 per device | — | What the node is actually driving right now |
 | `seq` | integer | — | +1 per telemetry message; lets the twin count lost messages |
+| `rssi` | dBm, integer, optional | ESP32 WiFi | Signal strength, for the node health panel |
 | `why` | `first` `delta` `change` `heartbeat` `fixed` | — | Why this message was sent |
 | `replay` | `true` (optional) | — | Present only on messages sent from the offline buffer |
 

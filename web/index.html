@@ -5,109 +5,228 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EcoTwin</title>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v13H4z' fill='%230d6b57'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e8890c'/%3E%3Cpath d='M8 16 16 9l8 7v8H8z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v13H4z"/><circle cx="16" cy="19" r="4"/></svg>
-    <div>
-      <h1>EcoTwin</h1>
-      <p id="mode">Connecting…</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-insights" viewBox="0 0 24 24"><path d="M4 20h16M6 16l4-5 3 3 5-7"/><circle cx="18" cy="7" r="1.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 24 24"><path d="M12 12c-1-5 1-8 3-8s3 3-3 8zM12 12c5-1 8 1 8 3s-3 3-8-3zM12 12c1 5-1 8-3 8s-3-3 3-8zM12 12c-5 1-8-1-8-3s3-3 8 3z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 17v-5a5 5 0 0 1 10 0v5M5 17h14v3H5zM12 3v2M4 8l1.5 1M20 8l-1.5 1"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0zM12 9v7"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15zM5 19l7-7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v4M12 17.5h.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2zM5 18v2M19 18v2"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+</svg>
+
+<aside class="side" aria-label="Main">
+  <a class="logo" href="#overview" aria-label="EcoTwin home"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="10"/><path d="M8 16 16 9l8 7v8H8z"/><circle cx="16" cy="18.5" r="2.6"/></svg></a>
+  <nav>
+    <a href="#overview" data-nav="overview"><svg class="ic"><use href="#i-home"/></svg><span>Overview</span></a>
+    <a href="#insights" data-nav="insights"><svg class="ic"><use href="#i-insights"/></svg><span>Insights</span></a>
+    <a href="#energy" data-nav="energy"><svg class="ic"><use href="#i-bolt"/></svg><span>Energy</span></a>
+    <a href="#system" data-nav="system"><svg class="ic"><use href="#i-chip"/></svg><span>System</span></a>
+  </nav>
+  <button class="side-btn" id="demo-toggle" type="button" aria-pressed="false" title="Larger text for a projector"><svg class="ic"><use href="#i-monitor"/></svg><span>Demo</span></button>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <div class="hello">
+      <h1 id="greeting">Hello</h1>
+      <p id="subline">Connecting to your home twin…</p>
     </div>
-  </div>
-  <div class="topstats">
-    <span id="node-pill" class="pill">node: unknown</span>
-    <span id="clock" class="clock mono">--:--</span>
-  </div>
-</header>
-
-<div id="banner" class="banner" hidden></div>
-
-<main class="layout">
-  <section class="card house-card" aria-labelledby="house-h">
-    <div class="card-head">
-      <h2 id="house-h">Live twin</h2>
-      <span class="hint" id="occ-label">occupancy: --</span>
+    <div class="top-right">
+      <div class="chip-pill" id="weather" title="Outdoor temperature"><svg class="ic"><use href="#i-sun"/></svg><span>--</span></div>
+      <div class="chip-pill" id="node-pill"><i class="dot"></i><span>node</span></div>
+      <a class="icon-btn" href="#system" id="bell" aria-label="Alerts"><svg class="ic"><use href="#i-bell"/></svg><b id="bell-count" hidden>0</b></a>
+      <div class="clock" id="clock">--:--</div>
     </div>
-    <div id="house"></div>
-    <div class="tiles" id="tiles"></div>
-  </section>
+  </header>
 
-  <section class="card controls-card" aria-labelledby="ctl-h">
-    <div class="card-head"><h2 id="ctl-h">Automation</h2></div>
-    <div class="policy-grid">
-      <label for="pol-fan">Fan</label>
-      <select id="pol-fan"><option value="predictive">Predictive (EcoTwin)</option><option value="thermostat">Thermostat (baseline)</option><option value="manual">Manual</option><option value="off">Off</option></select>
-      <label for="pol-tmax">Comfort limit</label>
-      <div class="range-row"><input id="pol-tmax" type="range" min="24" max="34" step="0.5"><output id="pol-tmax-out" class="mono">29.0 °C</output></div>
-      <label for="pol-light">Lights</label>
-      <select id="pol-light"><option value="smart">Smart: occupancy + daylight</option><option value="photocell">Photocell (baseline)</option><option value="timer">Timer 18–23 h (baseline)</option><option value="manual">Manual</option><option value="off">Off</option></select>
-      <label for="pol-tank">Water pump</label>
-      <select id="pol-tank"><option value="auto">Auto (20% → 90%)</option><option value="manual">Manual</option></select>
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section class="page" data-page="overview">
+    <div class="ov">
+      <article class="card hero">
+        <div class="hero-head">
+          <div>
+            <h2>Live twin</h2>
+            <p class="muted" id="hero-sub">Every reading mirrored from the house</p>
+          </div>
+          <div class="tabs" role="tablist" id="room-tabs">
+            <button role="tab" data-room="all" aria-selected="true">Whole home</button>
+            <button role="tab" data-room="living" aria-selected="false">Living room</button>
+            <button role="tab" data-room="kitchen" aria-selected="false">Kitchen</button>
+            <button role="tab" data-room="tank" aria-selected="false">Water tank</button>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <div id="iso" class="iso-host"></div>
+          <div class="hero-flag" id="hero-flag" hidden></div>
+          <div class="room-panel" id="room-panel" hidden></div>
+        </div>
+        <div class="strip" id="strip"></div>
+      </article>
+
+      <article class="card autopilot">
+        <div class="card-head">
+          <div class="ttl"><span class="ic-badge amber"><svg class="ic"><use href="#i-spark"/></svg></span><div><h2>Twin autopilot</h2><p class="muted" id="ap-sub">Decisions the twin made, and why</p></div></div>
+          <span class="tag-amber" id="ap-mode">Auto</span>
+        </div>
+        <ol class="decisions" id="decisions"><li class="empty">The twin hasn't needed to change anything yet.</li></ol>
+        <div class="insight" id="insight"></div>
+      </article>
+
+      <article class="card comfort">
+        <div class="card-head">
+          <div class="ttl"><span class="ic-badge blue"><svg class="ic"><use href="#i-thermo"/></svg></span><div><h2>Climate</h2><p class="muted">Living room</p></div></div>
+          <span class="tag-good" id="comfort-tag">Comfortable</span>
+        </div>
+        <div class="dial-wrap"><svg id="dial" viewBox="0 0 260 170" class="dial" role="img" aria-label="Room temperature dial"></svg></div>
+        <div class="limit">
+          <button class="round" id="tmax-down" aria-label="Lower comfort limit"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <div><span class="muted">Comfort limit</span><strong id="tmax">29.0 °C</strong></div>
+          <button class="round" id="tmax-up" aria-label="Raise comfort limit"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Fan mode" id="fan-mode">
+          <button data-mode="predictive" role="radio">Auto</button>
+          <button data-mode="thermostat" role="radio">Thermostat</button>
+          <button data-mode="manual" role="radio">Manual</button>
+          <button data-mode="off" role="radio">Off</button>
+        </div>
+      </article>
+
+      <article class="card controls">
+        <div class="card-head">
+          <div class="ttl"><span class="ic-badge green"><svg class="ic"><use href="#i-grid"/></svg></span><div><h2>Quick controls</h2><p class="muted">Changing a device switches it to manual</p></div></div>
+        </div>
+        <div class="devs" id="devs"></div>
+      </article>
+
+      <article class="card energy">
+        <div class="card-head">
+          <div class="ttl"><span class="ic-badge amber"><svg class="ic"><use href="#i-leaf"/></svg></span><div><h2>Energy</h2><p class="muted" id="energy-sub">Today</p></div></div>
+          <a class="link" href="#energy">Details</a>
+        </div>
+        <div class="saving">
+          <svg viewBox="0 0 120 120" class="ring" id="ring"></svg>
+          <div class="saving-txt">
+            <div><span class="muted">Used today</span><strong id="used-today">-- Wh</strong></div>
+            <div><span class="muted">Power now</span><strong id="power-now">-- W</strong></div>
+            <p class="muted small" id="saving-note">Savings appear after 2 hours of data.</p>
+          </div>
+        </div>
+        <div id="mini-bars" class="chart"></div>
+      </article>
     </div>
+  </section>
 
-    <h3>Manual control</h3>
-    <p class="hint">Moving a control switches that device to manual.</p>
-    <div class="manual-grid" id="manual"></div>
-
-    <div id="sim-panel" hidden>
-      <h3>Test scenarios <span class="tag">simulator</span></h3>
-      <p class="hint">Inject a fault for 10 simulated minutes and watch the twin react.</p>
-      <div class="fault-grid" id="faults"></div>
+  <!-- ===================== INSIGHTS ===================== -->
+  <section class="page" data-page="insights" hidden>
+    <div class="grid2">
+      <article class="card span2">
+        <div class="card-head">
+          <div><h2>Room temperature and forecast</h2><p class="muted" id="temp-sub">Measured, twin estimate, outdoor and the 15-minute forecast</p></div>
+          <div class="seg small" id="range"><button data-min="180">3 h</button><button data-min="360" aria-pressed="true">6 h</button><button data-min="1440">24 h</button></div>
+        </div>
+        <div id="chart-temp" class="chart"></div>
+        <h3 class="sub-h">Fan duty</h3>
+        <div id="chart-fan" class="chart"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>What the twin has learned</h2><p class="muted">Grey-box thermal model of the living room</p></div></div>
+        <div id="learn"></div>
+        <dl class="kv" id="model"></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Sensor health</h2><p class="muted">Checked against the twin's predictions</p></div></div>
+        <div id="health"></div>
+      </article>
+      <article class="card span2">
+        <div class="card-head"><div><h2>What-if sandbox</h2><p class="muted">Replay recorded days through the twin under other rules before changing the house</p></div></div>
+        <form id="whatif-form" class="whatif-form">
+          <label for="wi-min">Replay the last</label>
+          <select id="wi-min"><option value="360">6 hours</option><option value="1440" selected>24 hours</option><option value="2880">48 hours</option></select>
+          <label for="wi-tmax">Comfort limit</label>
+          <select id="wi-tmax"><option>28</option><option selected>29</option><option>30</option></select>
+          <button type="submit" class="btn">Compare policies</button>
+        </form>
+        <div id="whatif-out" class="whatif-out"><p class="muted">Results appear here.</p></div>
+      </article>
     </div>
   </section>
 
-  <section class="card chart-card wide" aria-labelledby="temp-h">
-    <div class="card-head">
-      <h2 id="temp-h">Room temperature</h2>
-      <div class="seg" role="group" aria-label="Time range" id="range">
-        <button data-min="180">3 h</button><button data-min="360" aria-pressed="true">6 h</button><button data-min="1440">24 h</button>
-      </div>
+  <!-- ===================== ENERGY ===================== -->
+  <section class="page" data-page="energy" hidden>
+    <div class="grid2">
+      <article class="card">
+        <div class="card-head"><div><h2>Savings vs basic rules</h2><p class="muted">Estimated: thermostat fan and photocell lights over the same day</p></div></div>
+        <div class="big-saving" id="big-saving"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Where the energy goes</h2><p class="muted" id="ledger-sub">Since the twin started</p></div></div>
+        <div id="chart-energy" class="chart"></div>
+      </article>
+      <article class="card span2">
+        <div class="card-head"><div><h2>Energy per hour</h2><p class="muted">Measured rail power, last 24 hours</p></div></div>
+        <div id="chart-hourly" class="chart"></div>
+      </article>
+      <article class="card span2">
+        <div class="card-head"><div><h2>Water tank</h2><p class="muted" id="tank-sub">--</p></div></div>
+        <div id="chart-tank" class="chart"></div>
+      </article>
     </div>
-    <p class="sub" id="temp-sub">Measured, twin estimate, outdoor and the 15-minute forecast.</p>
-    <div id="chart-temp" class="chart"></div>
-    <div id="chart-fan" class="chart small"></div>
   </section>
 
-  <section class="card chart-card" aria-labelledby="tank-h">
-    <div class="card-head"><h2 id="tank-h">Water tank</h2></div>
-    <p class="sub" id="tank-sub">--</p>
-    <div id="chart-tank" class="chart"></div>
+  <!-- ===================== SYSTEM ===================== -->
+  <section class="page" data-page="system" hidden>
+    <div class="grid2">
+      <article class="card">
+        <div class="card-head"><div><h2>Node health</h2><p class="muted" id="node-sub">ESP32 connection</p></div></div>
+        <div class="health-grid" id="node-health"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Alerts</h2><p class="muted">Newest first</p></div></div>
+        <ol class="alerts" id="alerts"><li class="empty">No alerts yet.</li></ol>
+      </article>
+      <article class="card" id="sim-card" hidden>
+        <div class="card-head"><div><h2>Test scenarios</h2><p class="muted">Simulator only: inject a condition for 10 simulated minutes</p></div></div>
+        <div class="faults" id="faults"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Data</h2><p class="muted" id="mode-line">--</p></div></div>
+        <p class="muted">Download everything the twin recorded, for the paper's figures:</p>
+        <div class="exports">
+          <a class="btn ghost" href="/api/export/twin.csv">Twin (per minute)</a>
+          <a class="btn ghost" href="/api/export/telemetry.csv">Telemetry</a>
+          <a class="btn ghost" href="/api/export/events.csv">Events</a>
+          <a class="btn ghost" href="/api/export/commands.csv">Commands</a>
+        </div>
+      </article>
+    </div>
   </section>
-
-  <section class="card chart-card" aria-labelledby="energy-h">
-    <div class="card-head"><h2 id="energy-h">Energy ledger</h2></div>
-    <p class="sub" id="energy-sub">--</p>
-    <div id="chart-energy" class="chart"></div>
-  </section>
-
-  <section class="card wide" aria-labelledby="whatif-h">
-    <div class="card-head"><h2 id="whatif-h">What-if sandbox</h2></div>
-    <p class="sub">Replay recorded data through the twin under different rules, before changing the real house.</p>
-    <form id="whatif-form" class="whatif-form">
-      <label for="wi-min">Replay the last</label>
-      <select id="wi-min"><option value="360">6 hours</option><option value="1440" selected>24 hours</option><option value="2880">48 hours</option></select>
-      <label for="wi-tmax">Comfort limit</label>
-      <select id="wi-tmax"><option>28</option><option selected>29</option><option>30</option></select>
-      <button type="submit" class="primary">Compare policies</button>
-    </form>
-    <div id="whatif-out" class="whatif-out"><p class="hint">Results appear here.</p></div>
-  </section>
-
-  <section class="card" aria-labelledby="alerts-h">
-    <div class="card-head"><h2 id="alerts-h">Alerts</h2></div>
-    <ol id="alerts" class="alerts"><li class="hint">No alerts yet.</li></ol>
-  </section>
-
-  <section class="card" aria-labelledby="model-h">
-    <div class="card-head"><h2 id="model-h">Twin health</h2></div>
-    <dl class="kv" id="model"></dl>
-    <p class="hint">Data export (CSV): <a href="/api/export/twin.csv">twin</a> · <a href="/api/export/telemetry.csv">telemetry</a> · <a href="/api/export/events.csv">events</a> · <a href="/api/export/commands.csv">commands</a></p>
-  </section>
-</main>
+</div>
 
 <div id="tooltip" class="tooltip" role="status" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>

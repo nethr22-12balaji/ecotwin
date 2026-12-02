@@ -1,9 +1,24 @@
 {
   "name": "ecotwin",
-  "version": "0.1.0",
-  "description": "EcoTwin: a low-cost, edge-resilient digital twin for energy-aware smart homes",
+  "version": "0.2.0",
+  "description": "EcoTwin: a low-cost, edge-resilient digital twin for an energy-aware smart home (ESP32 + MQTT + Node.js)",
   "private": true,
   "type": "module",
+  "keywords": [
+    "digital-twin",
+    "smart-home",
+    "iot",
+    "esp32",
+    "mqtt",
+    "energy-efficiency",
+    "model-predictive-control",
+    "fault-detection"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nethr22-12balaji/ecotwin.git"
+  },
+  "homepage": "https://github.com/nethr22-12balaji/ecotwin#readme",
   "engines": {
     "node": ">=20"
   },
